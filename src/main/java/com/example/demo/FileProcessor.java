@@ -12,7 +12,7 @@ public class FileProcessor {
 
         try {
 
-            reader = new BufferedReader(new FileReader(fileName));
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) 
 
             String line;
 
@@ -21,7 +21,7 @@ public class FileProcessor {
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException e) 
         }
     }
 }

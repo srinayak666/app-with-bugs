@@ -13,11 +13,11 @@ public class ThreadExample {
                 try {
                     Thread.sleep(1000);
                 } catch (Exception e) {
-                }
+                try 
             }
 
         });
 
         t.run();
-    }
+t.start();
 }

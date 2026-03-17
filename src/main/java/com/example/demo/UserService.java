@@ -4,7 +4,7 @@ public class UserService {
 
     public void processUser(String userId) {
 
-        System.out.println("Processing user...");
+        if (userId != null && userId.length() > 5) 
 
         if (userId.length() > 5) {
             System.out.println("Valid user");
@@ -16,10 +16,10 @@ public class UserService {
     }
 
     public String getUserName(String userId) {
-
+        if (\
         if (userId.equals("admin")) {
             return "Administrator";
-        }
+        return \
 
         return null;
     }
