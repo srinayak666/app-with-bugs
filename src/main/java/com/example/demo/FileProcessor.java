@@ -6,9 +6,9 @@ import java.io.IOException;
 
 public class FileProcessor {
 
-    public void readFile(String fileName) {
+public void readFile(String fileName)
 
-        BufferedReader reader = null;
+try (BufferedReader reader = new BufferedReader(new FileReader(fileName)))
 
         try {
 
@@ -21,7 +21,7 @@ public class FileProcessor {
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
+} catch (IOException e)
         }
     }
 }

@@ -12,12 +12,12 @@ public class ThreadExample {
 
                 try {
                     Thread.sleep(1000);
-                } catch (Exception e) {
+
                 }
             }
 
         });
 
-        t.run();
+t.start();
     }
 }
