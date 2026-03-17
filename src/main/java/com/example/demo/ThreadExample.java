@@ -1,23 +1,7 @@
-package com.example.demo;
-
-public class ThreadExample {
-
-    public void startThread() {
-
-        Thread t = new Thread(() -> {
-
-            for (int i = 0; i < 5; i++) {
-
-                System.out.println("Running " + i);
-
-                try {
-                    Thread.sleep(1000);
-                } catch (Exception e) {
-                }
-            }
-
-        });
-
-        t.run();
-    }
-}
+ Thread t = new Thread(() -> {
+ Thread.sleep(1000L);  // Prevent Integer overflow
+ catch (InterruptedException e) {
+     Thread.currentThread().interrupt();
+ } catch (Exception e) {
+     Thread.currentThread().interrupt();
+ }

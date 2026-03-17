@@ -1,27 +1,9 @@
-package com.example.demo;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-
-public class FileProcessor {
-
-    public void readFile(String fileName) {
-
-        BufferedReader reader = null;
-
-        try {
-
-            reader = new BufferedReader(new FileReader(fileName));
-
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
+ try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+ String line;
+ while ((line = reader.read()) != null) {
+ if (line == null) break;
+ System.out.println(line);
+ } catch (IOException e) {
+ if (e instanceof IOException) {
+ throw new IOException("Failed to read file", e);
+ }
