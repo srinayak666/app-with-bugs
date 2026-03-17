@@ -7,19 +7,16 @@ import java.io.IOException;
 public class FileProcessor {
 
     public void readFile(String fileName) {
+        if (fileName == null || fileName.trim().isEmpty()) {
+            System.err.println("Error: File name cannot be null or empty.");
+            return;
+        }
 
-        BufferedReader reader = null;
-
-        try {
-
-            reader = new BufferedReader(new FileReader(fileName));
-
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String line;
-
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
             }
-
         } catch (IOException e) {
             e.printStackTrace();
         }

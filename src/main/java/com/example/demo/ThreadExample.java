@@ -12,12 +12,14 @@ public class ThreadExample {
 
                 try {
                     Thread.sleep(1000);
-                } catch (Exception e) {
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return; // Exit the loop if the thread is interrupted
                 }
             }
 
         });
 
-        t.run();
+        t.start();
     }
 }
