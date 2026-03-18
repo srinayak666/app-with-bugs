@@ -3,25 +3,30 @@ package com.example.demo;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Properties;
 
 public class FileProcessor {
 
+    private static final String FILE_CONFIG_PATH = "file.config";
+
     public void readFile(String fileName) {
+        Properties config = new Properties();
+        try (BufferedReader configReader = new BufferedReader(new FileReader(FILE_CONFIG_PATH))) {
+            config.load(configReader);
+        } catch (IOException e) {
+            System.err.println("Failed to load config: " + e.getMessage());
+            return;
+        }
 
-        BufferedReader reader = null;
+        String filePath = config.getProperty("file.path", fileName);
 
-        try {
-
-            reader = new BufferedReader(new FileReader(fileName));
-
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
-
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
             }
-
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Failed to read file: " + e.getMessage());
         }
     }
 }
